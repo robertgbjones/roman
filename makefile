@@ -6,20 +6,20 @@ CC = $(GCC)/bin/g++
 BOOST = ~/local/boost_1_92_0
 
 CXXFLAGS = \
-		-g \
-		-std=c++0x \
-		-Werror \
-		-W \
-		-fno-strict-aliasing \
 		-fno-inline \
-		-Wall \
-		-Wno-uninitialized \
-		-Wcast-align \
-		-Wwrite-strings \
-		-Wunused \
-		-Wnon-virtual-dtor \
-		-Wextra \
+		-fno-strict-aliasing \
+		-g \
 		-I $(BOOST)/include \
+		-std=c++0x \
+		-W \
+		-Wall \
+		-Wcast-align \
+		-Werror \
+		-Wextra \
+		-Wnon-virtual-dtor \
+		-Wno-uninitialized \
+		-Wunused \
+		-Wwrite-strings \
 
 .PHONY: memo
 
