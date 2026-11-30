@@ -1,34 +1,43 @@
-EXE	:= $(shell basename $$PWD)
+EXE	     := $(shell basename $$PWD)
+DEBUG    := $(EXE)-dbg
+CXX      := $(HOME)/local/gcc-16.2.0/bin/g++
+TAGFILE  := cxxtags.vi
+BOOST    := ~/local/boost_1_92_0
+CXXFLAGS :=             \
+    -D_GLIBCXX_DEBUG    \
+    -fsanitize=address  \
+    -g                  \
+    -ggdb               \
+    -O0                 \
+    -I $(BOOST)/include \
+    -std=c++23          \
+    -W                  \
+    -Wall               \
+    -Wcast-align        \
+    -Werror             \
+    -Wextra             \
+    -Wno-uninitialized  \
+    -Wunused            \
 
-GCC = ~/local/gcc-16.2.0
-CXX = $(GCC)/bin/g++
-CC = $(GCC)/bin/g++
-BOOST = ~/local/boost_1_92_0
+%: %.cpp
+	$(CXX) -DDEBUG=0 $(CXXFLAGS) $< -o $@
 
-CXXFLAGS = \
-		-fno-inline \
-		-fno-strict-aliasing \
-		-g \
-		-I $(BOOST)/include \
-		-std=c++0x \
-		-W \
-		-Wall \
-		-Wcast-align \
-		-Werror \
-		-Wextra \
-		-Wnon-virtual-dtor \
-		-Wno-uninitialized \
-		-Wunused \
-		-Wwrite-strings \
+%-dbg: %.cpp
+	$(CXX) -DDEBUG=1 $(CXXFLAGS) $< -o $@
 
-.PHONY: memo
+.PHONY: clean all tags exe debug
 
-memo: $(EXE)
-	@echo "*** Running Requires export LD_LIBRARY_PATH=$(BOOST)/lib ***"
+exe: $(EXE)
 
-$(EXE):
+debug: $(DEBUG)
 
-.PHONY: clean
+tags:
+	rm -f $(TAGFILE) && ctags --excmd=number  --recurse --sort=1 --c++-kinds=+p --fields=+iaS --extras=+q --language-force=C++ -f $(TAGFILE) $(realpath -m .)
+
+all: exe debug tags
+
 clean:
-	-rm -f *.o
 	-rm -f $(EXE)
+	-rm -f $(DEBUG)
+	-rm -f $(TAGFILE)
+
