@@ -1,2 +1,3 @@
-# roman
-Roman numeral conversion, using Boost Spirit/Phoenix
+# Roman numeral parser, using Boost Spirit & Phoenix
+
+Exploring the use of Boost Phoenux and Spirit. 
